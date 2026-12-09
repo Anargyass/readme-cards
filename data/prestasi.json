@@ -1,0 +1,15 @@
+[
+  {
+    "peringkat": 1,
+    "judul": "Juara 1",
+    "lomba": "Hology 9.0",
+    "kategori": "IoT Innovation Proposal",
+    "tempat": "Universitas Brawijaya"
+  },
+  {
+    "peringkat": 2,
+    "judul": "Juara 2",
+    "lomba": "DINACOM Hackathon",
+    "tempat": "UDINUS, Semarang"
+  }
+]

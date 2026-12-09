@@ -1,0 +1,17 @@
+{
+  "name": "readme-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API Vercel kecil yang menghasilkan kartu SVG beranimasi untuk README profil GitHub",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview": "tsx scripts/preview.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
