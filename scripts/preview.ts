@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import prestasi from '../data/prestasi.json'
-import { ambilAvatar, USERNAME_BAWAAN } from '../src/avatar'
+import { ambilAvatar } from '../src/avatar'
 import { buildBanner } from '../src/banner'
 import { buildPrestasi } from '../src/prestasi'
 import type { Prestasi, ThemeName } from '../src/types'
@@ -13,7 +13,7 @@ mkdirSync(keluar, { recursive: true })
 
 const temas: ThemeName[] = ['dark', 'light']
 async function tulis() {
-const foto = await ambilAvatar(USERNAME_BAWAAN, 10_000)
+const foto = await ambilAvatar(10_000)
 console.log(foto ? 'Avatar terambil' : 'Avatar gagal, memakai inisial')
 for (const t of temas) {
   writeFileSync(join(keluar, `banner-${t}.svg`), buildBanner(t, foto))

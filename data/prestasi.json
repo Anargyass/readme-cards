@@ -1,15 +1,31 @@
 [
   {
+    "ikon": "piala",
     "peringkat": 1,
-    "judul": "Juara 1",
-    "lomba": "Hology 9.0",
-    "kategori": "IoT Innovation Proposal",
-    "tempat": "Universitas Brawijaya"
+    "judul": "1st Place · HOLOGY 9.0",
+    "acara": "IoT Innovation Proposal · Universitas Brawijaya · 2026",
+    "rincian": [
+      "Bioacoustic forest monitoring with TinyML + LoRa.",
+      "1st of 10 finalists."
+    ]
   },
   {
+    "ikon": "piala",
     "peringkat": 2,
-    "judul": "Juara 2",
-    "lomba": "DINACOM Hackathon",
-    "tempat": "UDINUS, Semarang"
+    "judul": "2nd Place · Dinacom 11.0",
+    "acara": "Universitas Dian Nuswantoro · 2026",
+    "rincian": [
+      "Adaptive learning app for children with dyslexia.",
+      "12-hour hackathon · 2nd of 10 finalists."
+    ]
+  },
+  {
+    "ikon": "perisai",
+    "judul": "Certificate of Appreciation",
+    "acara": "ITS Bug Bounty Program · 2026",
+    "rincian": [
+      "Responsibly reported a file upload vulnerability",
+      "in an official university web app."
+    ]
   }
 ]

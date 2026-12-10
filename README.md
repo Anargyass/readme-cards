@@ -4,7 +4,6 @@
 
 ```
 /api/banner?theme=dark|light     banner nama + foto GitHub, listrik mengalir ke foto
-           &user=<username>       opsional, bawaan Anargyass
 /api/prestasi?theme=dark|light   kartu trofi yang selalu tampil, isi dari data/prestasi.json
 ```
 
@@ -12,7 +11,7 @@
 
 ```bash
 npm install
-npm test            # 87 tes (escape XML, tema, avatar, jumlah item dari JSON, handler)
+npm test            # 72 tes (escape XML, tema, avatar, jumlah item dari JSON, handler)
 npm run typecheck   # cek tipe TypeScript
 npm run preview     # tulis SVG + preview/preview.html (gelap, terang, lebar laptop & HP)
 ```
@@ -30,19 +29,19 @@ Catatan: belum diuji di Vercel sungguhan. Yang belum terbukti: file `data/presta
 
 ## Menambah prestasi
 
-Edit `data/prestasi.json`, tambahkan satu objek, simpan, push. Kartu bertambah sendiri.
+Edit `data/prestasi.json`, tambahkan satu objek, simpan, push. Tinggi gambar menyesuaikan sendiri.
 
 ```json
 {
+  "ikon": "piala",
   "peringkat": 3,
-  "judul": "Juara 3",
-  "lomba": "Nama Lomba",
-  "kategori": "Opsional, baris kedua",
-  "tempat": "Penyelenggara, Kota"
+  "judul": "3rd Place · Event name",
+  "acara": "Organiser · Year",
+  "rincian": ["One line about the work.", "A second line."]
 }
 ```
 
-`peringkat` 1 = emas, 2 = perak, 3 = perunggu. Teks yang terlalu panjang dipotong dengan "…" supaya tidak keluar kartu. GitHub menyimpan gambar di cache (sekitar 1 jam), jadi perubahan baru terlihat setelah itu.
+`ikon` = `piala` (juara; `peringkat` 1 emas, 2 perak, lainnya perunggu) atau `perisai` (penghargaan lain). Tiap baris `rincian` maksimal sekitar 56 karakter; yang lebih panjang dipotong dengan "…". GitHub menyimpan gambar di cache (sekitar 1 jam).
 
 ## Struktur
 
@@ -62,5 +61,5 @@ Edit `data/prestasi.json`, tambahkan satu objek, simpan, push. Kartu bertambah s
 - **Banner papan sirkuit:** minatnya IoT, jadi jalur sirkuit mengalirkan listrik dari tiap simpul menuju foto profil. Foto bulat dikelilingi cincin putus-putus pink-emas yang berputar pelan. Teks berada di sisi kiri yang bebas jalur.
 - **Kartu prestasi:** meniru notifikasi trofi di game. Kartu masuk satu per satu lalu tetap tampil; yang berulang hanya kilau dan bintang kecil. Piala digambar sendiri di SVG.
 - **Warna:** pink permen karet, putih bersih, dan emas pirang (palet "Gwenpool", hanya warnanya, tanpa gambar atau logo). Nilai hex dipilih sendiri dari tiga nama warna itu. Perak dan perunggu mengikuti konvensi medali. Di mode terang pink dan emas hanya untuk hiasan; teks memakai merah-keunguan tua dengan kontras minimal 4,5:1 (dicek di tes).
-- **Foto:** diambil di server dan ditanam di SVG, karena GitHub memblokir gambar luar di dalam SVG. Username dicek ketat supaya endpoint tidak bisa dipakai mengambil alamat lain. Kalau gagal, tampil inisial.
+- **Foto:** diambil di server dan ditanam di SVG, karena GitHub memblokir gambar luar di dalam SVG. Alamat foto dikunci ke akun Anargyass di kode, jadi endpoint tidak bisa dipakai mengambil alamat lain. Kalau gagal, tampil inisial.
 - **Batasan GitHub:** README membuang JavaScript dan CSS, jadi gerak memakai CSS `@keyframes` di dalam SVG yang dimuat lewat `<img>`. Tidak ada font web atau gambar luar. Dengan `prefers-reduced-motion` semua gerak berhenti dan isi tetap terbaca.

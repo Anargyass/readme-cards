@@ -1,10 +1,10 @@
 export type ThemeName = 'dark' | 'light'
 
-// Satu baris di data/prestasi.json
+// Satu kartu di data/prestasi.json
 export interface Prestasi {
-  peringkat: number // 1 = emas, 2 = perak, selain itu perunggu
-  judul: string     // mis. "Juara 1"
-  lomba: string     // mis. "Hology 9.0"
-  kategori?: string // opsional, mis. "IoT Innovation Proposal"
-  tempat: string    // penyelenggara/kota
+  ikon: 'piala' | 'perisai' // perisai = penghargaan yang bukan juara
+  peringkat?: number        // untuk piala: 1 = emas, 2 = perak, selain itu perunggu
+  judul: string             // mis. "1st Place · HOLOGY 9.0"
+  acara: string             // lomba/penyelenggara dan tahun
+  rincian: string[]         // karya, satu elemen = satu baris (maks. ±56 karakter)
 }

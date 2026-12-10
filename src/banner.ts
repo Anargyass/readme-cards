@@ -107,7 +107,7 @@ const SANS = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 export function buildBanner(theme: ThemeName, foto: string | null = null, inisial = 'A'): string {
   const p = PALET[theme]
   const judul = `${NAMA}, ${TAGLINE}`
-  const deskripsi = `Banner bergaya papan sirkuit dengan foto profil. Minat: ${MINAT}.`
+  const deskripsi = `Circuit board banner with profile photo. Interests: ${MINAT}.`
   const via = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${p.latar}" stroke="${p.jalur}" stroke-width="2"/>`
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LEBAR} ${TINGGI}" width="${LEBAR}" height="${TINGGI}" role="img" aria-labelledby="bt bd">`

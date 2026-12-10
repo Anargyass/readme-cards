@@ -71,3 +71,11 @@ describe('buildBanner', () => {
     for (const d of durasi) expect(d).toBeGreaterThanOrEqual(2)
   })
 })
+
+describe('banner berbahasa Inggris', () => {
+  it('deskripsi untuk pembaca layar juga Inggris', () => {
+    const svg = buildBanner('dark')
+    expect(svg).toContain('Circuit board banner with profile photo. Interests:')
+    expect(svg).not.toMatch(/Minat|papan sirkuit/)
+  })
+})
