@@ -1,17 +1,18 @@
 # readme-cards
 
-**Ringkasan:** dua endpoint kecil di Vercel yang menghasilkan gambar SVG beranimasi untuk README profil GitHub: `/api/banner` (papan sirkuit IoT) dan `/api/prestasi` (notifikasi "Achievement unlocked"). Keduanya punya tema `dark` dan `light`. Data prestasi ada di satu file JSON. Tes dan preview bisa dijalankan tanpa login Vercel.
+**Ringkasan:** dua endpoint kecil di Vercel yang menghasilkan gambar SVG beranimasi untuk README profil GitHub: `/api/banner` (papan sirkuit IoT dengan foto GitHub) dan `/api/prestasi` (notifikasi "Achievement unlocked"). Keduanya punya tema `dark` dan `light`. Data prestasi ada di satu file JSON. Tes dan preview bisa dijalankan tanpa login Vercel.
 
 ```
-/api/banner?theme=dark|light     banner nama + jalur sirkuit dengan cahaya mengalir
-/api/prestasi?theme=dark|light   kartu trofi bergiliran, isi dari data/prestasi.json
+/api/banner?theme=dark|light     banner nama + foto GitHub, listrik mengalir ke foto
+           &user=<username>       opsional, bawaan Anargyass
+/api/prestasi?theme=dark|light   kartu trofi yang selalu tampil, isi dari data/prestasi.json
 ```
 
 ## Menjalankan di komputer sendiri
 
 ```bash
 npm install
-npm test            # 45 tes (escape XML, tema, jumlah item dari JSON, handler)
+npm test            # 87 tes (escape XML, tema, avatar, jumlah item dari JSON, handler)
 npm run typecheck   # cek tipe TypeScript
 npm run preview     # tulis SVG + preview/preview.html (gelap, terang, lebar laptop & HP)
 ```
@@ -51,13 +52,15 @@ Edit `data/prestasi.json`, tambahkan satu objek, simpan, push. Kartu bertambah s
 | `src/banner.ts`, `src/prestasi.ts` | Fungsi murni (data + tema → string SVG) |
 | `src/theme.ts` | Semua warna di satu tempat (`PALET`), ganti tema cukup di sini |
 | `src/xml.ts` | `escapeXml` dan `potong` (teks aman untuk SVG) |
-| `src/svgResponse.ts` | Header: `image/svg+xml`, `Cache-Control` 1 jam |
+| `src/avatar.ts` | Ambil foto GitHub (batas 3 detik, maks. 200 KB) jadi data URI |
+| `src/svgResponse.ts` | Header: `image/svg+xml`, `Cache-Control` 1 jam (5 menit kalau foto gagal) |
 | `scripts/preview.ts` | Pembuat preview lokal |
 | `tests/` | Tes vitest |
 
 ## Alasan desain
 
-- **Banner papan sirkuit:** minatnya IoT, jadi latar diambil dari papan PCB: hijau solder mask, jalur tembaga, pad emas, dan cahaya kecil yang mengalir dari chip ke tiap simpul. Teks sengaja berada di sisi kiri yang bebas jalur.
-- **Kartu prestasi:** meniru notifikasi trofi di game, karena lomba memang terasa seperti "level yang diselesaikan". Kartu muncul bergantian lalu mengulang. Piala emas dan perak digambar sendiri di SVG.
-- **Warna:** dasar dari palet Color Hunt [#D98327 · #ECE8AF · #4A943E · #186049](https://colorhunt.co/palette/d98327ece8af4a943e186049). Warna medali (emas, perak, perunggu) mengikuti konvensi medali dan berada di luar palet itu. Semua teks dicek kontrasnya (minimal 4,5:1) di tes.
-- **Batasan GitHub:** README membuang JavaScript dan CSS, jadi gerak memakai CSS `@keyframes` di dalam SVG yang dimuat lewat `<img>`. Tidak ada font web atau gambar luar. Dengan `prefers-reduced-motion` semua animasi berhenti dan isi tetap terbaca.
+- **Banner papan sirkuit:** minatnya IoT, jadi jalur sirkuit mengalirkan listrik dari tiap simpul menuju foto profil. Foto bulat dikelilingi cincin putus-putus pink-emas yang berputar pelan. Teks berada di sisi kiri yang bebas jalur.
+- **Kartu prestasi:** meniru notifikasi trofi di game. Kartu masuk satu per satu lalu tetap tampil; yang berulang hanya kilau dan bintang kecil. Piala digambar sendiri di SVG.
+- **Warna:** pink permen karet, putih bersih, dan emas pirang (palet "Gwenpool", hanya warnanya, tanpa gambar atau logo). Nilai hex dipilih sendiri dari tiga nama warna itu. Perak dan perunggu mengikuti konvensi medali. Di mode terang pink dan emas hanya untuk hiasan; teks memakai merah-keunguan tua dengan kontras minimal 4,5:1 (dicek di tes).
+- **Foto:** diambil di server dan ditanam di SVG, karena GitHub memblokir gambar luar di dalam SVG. Username dicek ketat supaya endpoint tidak bisa dipakai mengambil alamat lain. Kalau gagal, tampil inisial.
+- **Batasan GitHub:** README membuang JavaScript dan CSS, jadi gerak memakai CSS `@keyframes` di dalam SVG yang dimuat lewat `<img>`. Tidak ada font web atau gambar luar. Dengan `prefers-reduced-motion` semua gerak berhenti dan isi tetap terbaca.

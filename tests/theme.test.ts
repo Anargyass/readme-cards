@@ -38,3 +38,20 @@ describe('PALET', () => {
     expect(kontras(PALET[t].tepi, '#FFFFFF')).toBeGreaterThanOrEqual(1.3)
   })
 })
+
+describe('tema pink-putih-emas', () => {
+  it('terang berlatar putih, gelap berteks putih', () => {
+    expect(PALET.light.latar).toBe('#FFFFFF')
+    expect(PALET.dark.teks).toBe('#FFFFFF')
+  })
+
+  it.each(['dark', 'light'] as const)('%s: teks juga terbaca di lapisan kedua (latar2)', (t) => {
+    expect(kontras(PALET[t].teks, PALET[t].latar2)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('terang: pink dan emas tidak pernah jadi warna teks', () => {
+    const { teks, teksRedup, jalur, pulsa, emas } = PALET.light
+    expect([jalur, pulsa, emas]).not.toContain(teks)
+    expect([jalur, pulsa, emas]).not.toContain(teksRedup)
+  })
+})

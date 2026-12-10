@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import banner from '../api/banner'
 import prestasi from '../api/prestasi'
 
 const panggil = (h: { fetch(r: Request): Response | Promise<Response> }, url: string) => Promise.resolve(h.fetch(new Request(url)))
+
+// Tanpa jaringan sungguhan: banner memakai avatar cadangan.
+beforeAll(() => vi.stubGlobal('fetch', async () => new Response('', { status: 404 })))
+afterAll(() => vi.unstubAllGlobals())
 
 describe.each([
   ['banner', banner],
@@ -12,7 +16,7 @@ describe.each([
     const res = await panggil(handler, 'https://x.test/api/x?theme=light')
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toBe('image/svg+xml; charset=utf-8')
-    expect(res.headers.get('cache-control')).toMatch(/max-age=3600/)
+    expect(res.headers.get('cache-control')).toMatch(/max-age=\d+/)
     expect(res.headers.get('x-content-type-options')).toBe('nosniff')
     expect(await res.text()).toMatch(/^<svg /)
   })

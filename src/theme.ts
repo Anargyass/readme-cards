@@ -1,41 +1,37 @@
 import type { ThemeName } from './types'
 
-// SATU-SATUNYA tempat warna. Sumber palet: Color Hunt
-// https://colorhunt.co/palette/d98327ece8af4a943e186049  (#D98327 tembaga, #ECE8AF emas pucat, #4A943E hijau, #186049 hijau tua)
-// Alasan: papan sirkuit (PCB) = solder mask hijau tua + jalur tembaga + pad emas. Cocok dengan minat IoT.
-// Warna lain diturunkan dari empat warna itu (lebih gelap/terang). Medali emas/perak/perunggu mengikuti konvensi medali.
-// Kartu selalu punya latar sendiri, jadi tampil sama baiknya di halaman GitHub gelap (#0D1117) maupun terang (#FFFFFF).
+// SATU-SATUNYA tempat warna. Palet "Gwenpool" (arahan user): putih bersih, pink permen karet/pastel,
+// emas pirang. Hanya warnanya; tanpa gambar, logo, atau karakter.
+// Mode terang: pink dan emas hanya untuk garis/hiasan; teks selalu merah-keunguan tua (kontras AA).
+// Medali perak/perunggu mengikuti konvensi medali.
+// Kartu selalu punya latar sendiri, jadi tampil sama baiknya di halaman GitHub gelap maupun terang.
 export interface Palet {
   latar: string      // latar kartu
   latar2: string     // latar medali / lapisan kedua
   tepi: string       // garis tepi kartu
   grid: string       // titik-titik grid papan
-  tembaga: string    // jalur sirkuit
-  pulsa: string      // cahaya yang mengalir di jalur
-  hijau: string      // inti simpul, LED
+  jalur: string      // jalur sirkuit
+  pulsa: string      // listrik yang mengalir di jalur, kilau
+  inti: string       // inti simpul, cincin foto
   teks: string
   teksRedup: string
-  cip: string        // badan chip
-  cipTepi: string
-  emas: string
+  emas: string       // bintang, trofi, cincin emas
   perak: string
   perunggu: string
 }
 
 export const PALET: Record<ThemeName, Palet> = {
   dark: {
-    latar: '#0E2620', latar2: '#143A31', tepi: '#2A5B4F', grid: '#1B4137',
-    tembaga: '#D98327', pulsa: '#ECE8AF', hijau: '#4A943E',
-    teks: '#ECE8AF', teksRedup: '#A8C9B0',
-    cip: '#0A1C17', cipTepi: '#3E7F6C',
-    emas: '#E2B13C', perak: '#C9CFD6', perunggu: '#C98150',
+    latar: '#170C22', latar2: '#2C1A3C', tepi: '#7A4A78', grid: '#32203F',
+    jalur: '#F4A6C8', pulsa: '#F8E08E', inti: '#FF8FC0',
+    teks: '#FFFFFF', teksRedup: '#EBD3E4',
+    emas: '#F2CF66', perak: '#D9D6E8', perunggu: '#DD9C76',
   },
   light: {
-    latar: '#F6F2D3', latar2: '#E9E4B8', tepi: '#BDB57A', grid: '#E2DCAA',
-    tembaga: '#B3641A', pulsa: '#186049', hijau: '#4A943E',
-    teks: '#12332B', teksRedup: '#3F594E',
-    cip: '#186049', cipTepi: '#12332B',
-    emas: '#C8961C', perak: '#8A939E', perunggu: '#A6622F',
+    latar: '#FFFFFF', latar2: '#FFE8F2', tepi: '#F27FB0', grid: '#FBD5E5',
+    jalur: '#F58CBA', pulsa: '#E6A817', inti: '#E8579A',
+    teks: '#5A0F38', teksRedup: '#7D3459',
+    emas: '#DDA520', perak: '#8E8AA0', perunggu: '#B26E45',
   },
 }
 

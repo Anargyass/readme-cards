@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import prestasi from '../data/prestasi.json'
+import { ambilAvatar, USERNAME_BAWAAN } from '../src/avatar'
 import { buildBanner } from '../src/banner'
 import { buildPrestasi } from '../src/prestasi'
 import type { Prestasi, ThemeName } from '../src/types'
@@ -11,8 +12,11 @@ const keluar = join(process.cwd(), 'preview')
 mkdirSync(keluar, { recursive: true })
 
 const temas: ThemeName[] = ['dark', 'light']
+async function tulis() {
+const foto = await ambilAvatar(USERNAME_BAWAAN, 10_000)
+console.log(foto ? 'Avatar terambil' : 'Avatar gagal, memakai inisial')
 for (const t of temas) {
-  writeFileSync(join(keluar, `banner-${t}.svg`), buildBanner(t))
+  writeFileSync(join(keluar, `banner-${t}.svg`), buildBanner(t, foto))
   writeFileSync(join(keluar, `prestasi-${t}.svg`), buildPrestasi(prestasi as Prestasi[], t))
 }
 
@@ -41,3 +45,6 @@ ${temas.map((t) => panel(t, 390)).join('')}
 
 writeFileSync(join(keluar, 'preview.html'), html)
 console.log(`Ditulis ke ${keluar}: banner/prestasi (dark, light) + preview.html`)
+}
+
+void tulis()

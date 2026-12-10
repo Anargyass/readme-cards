@@ -25,7 +25,8 @@ describe('buildBanner', () => {
     expect(lebar).toBeLessThanOrEqual(900)
   })
 
-  it('tiap jalur tembaga punya pulsa cahaya (stroke-dashoffset) dan simpul di ujungnya', () => {
+  it('tiap jalur punya pulsa yang mengalir dari simpul menuju foto', () => {
+    for (const j of JALUR) expect(j.d.startsWith(`M${j.simpul[0]} ${j.simpul[1]}`)).toBe(true)
     const svg = buildBanner('dark')
     expect(JALUR.length).toBeGreaterThanOrEqual(6)
     expect((svg.match(/class="pulsa"/g) ?? []).length).toBe(JALUR.length)
@@ -45,8 +46,28 @@ describe('buildBanner', () => {
     expect(svg).toContain('prefers-reduced-motion: reduce')
   })
 
-  it('tidak memuat sumber luar, skrip, atau font web', () => {
+  it('tidak memuat sumber luar, skrip, atau font web (gambar hanya data URI)', () => {
+    const svg = buildBanner('dark', 'data:image/png;base64,AAAA')
+    expect(svg).not.toMatch(/<script|<foreignObject|@import|url\(\s*['"]?https?:|href="(?!data:)|@font-face/i)
+  })
+
+  it('foto bulat, cincin putus-putus berputar, denyut, dan bintang berkelip; tanpa chip', () => {
+    const svg = buildBanner('dark', 'data:image/png;base64,AAAA')
+    expect(svg).toMatch(/<image [^>]*clip-path="url\(#foto\)"/)
+    expect(svg).toContain('class="putar"')
+    expect(svg).toContain('stroke-dasharray')
+    expect(svg).toContain('class="denyut"')
+    expect((svg.match(/class="kelip"/g) ?? []).length).toBeGreaterThanOrEqual(4)
+    expect(svg).not.toContain('>U1<')
+  })
+
+  it('tidak ada kedip cepat: semua animasi berulang minimal 2 detik', () => {
     const svg = buildBanner('dark')
-    expect(svg).not.toMatch(/<script|<foreignObject|<image|@import|url\(\s*['"]?https?:|href=|@font-face/i)
+    const durasi = [
+      ...[...svg.matchAll(/animation:[a-z]+ ([\d.]+)s[^;}]*infinite/g)],
+      ...[...svg.matchAll(/animation-duration:([\d.]+)s/g)],
+    ].map((m) => Number(m[1]))
+    expect(durasi.length).toBeGreaterThan(0)
+    for (const d of durasi) expect(d).toBeGreaterThanOrEqual(2)
   })
 })

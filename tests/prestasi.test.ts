@@ -95,6 +95,28 @@ describe('buildPrestasi', () => {
     expect(perunggu).toContain(PALET.dark.perunggu)
   })
 
+  it('kartu tidak pernah hilang: masuk sekali saja, tidak ada fase keluar', () => {
+    const svg = buildPrestasi(data as Prestasi[], 'dark')
+    expect(svg).toMatch(/\.toast\{animation:masuk [^}]*\}/)
+    expect(svg.match(/\.toast\{[^}]*\}/)?.[0]).not.toContain('infinite')
+    // satu-satunya opacity:0 di keyframes adalah titik awal masuk
+    const bingkai = svg.slice(svg.indexOf('@keyframes'), svg.indexOf('@media'))
+    expect(bingkai.match(/opacity:0(?![.\d])/g)).toHaveLength(1)
+    expect(bingkai).toContain('@keyframes masuk{from{opacity:0')
+  })
+
+  it('kartu kedua masuk paling lambat 0,5 detik, jadi tidak ada celah kosong lama', () => {
+    const svg = buildPrestasi(data as Prestasi[], 'dark')
+    const tunda = [...svg.matchAll(/class="toast" style="animation-delay:([\d.]+)s/g)].map((m) => Number(m[1]))
+    expect(tunda).toHaveLength(2)
+    expect(tunda[1]).toBeGreaterThan(tunda[0])
+    expect(tunda[1]).toBeLessThanOrEqual(0.5)
+  })
+
+  it('kilau halus berulang terus', () => {
+    expect(buildPrestasi(data as Prestasi[], 'dark')).toMatch(/.kilau{[^}]*infinite/)
+  })
+
   it('memberi judul dan deskripsi untuk pembaca layar', () => {
     const svg = buildPrestasi(data as Prestasi[], 'dark')
     expect(svg).toContain('role="img"')
