@@ -5,7 +5,7 @@
     "judul": "1st Place, HOLOGY 9.0",
     "acara": "IoT Innovation Proposal, Universitas Brawijaya, 2026",
     "rincian": [
-      "Bioacoustic forest monitoring with TinyML + LoRa.",
+      "Forest sound classifier, own CNN on ESP32-S3.",
       "1st of 10 finalists."
     ]
   },
