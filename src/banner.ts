@@ -11,8 +11,8 @@ const FOTO_Y = 150
 const FOTO_R = 80
 
 export const NAMA = 'Anargya'
-export const TAGLINE = 'Information Technology · ITS'
-export const MINAT = 'Web Development · Cybersecurity · IoT'
+export const TAGLINE = 'Information Technology at ITS'
+export const MINAT = 'Web Development, Cybersecurity, IoT'
 
 export interface Jalur {
   d: string                  // dari simpul menuju tepi foto (arah d = arah listrik)

@@ -18,11 +18,11 @@ const jumlahToast = (svg: string) => (svg.match(/<g class="toast"/g) ?? []).leng
 describe('data/prestasi.json (fakta dari CV)', () => {
   it('3 prestasi: HOLOGY (piala emas), Dinacom (piala perak), bug bounty (perisai)', () => {
     expect(data).toHaveLength(3)
-    expect(data[0]).toMatchObject({ ikon: 'piala', peringkat: 1, judul: '1st Place · HOLOGY 9.0', acara: 'IoT Innovation Proposal · Universitas Brawijaya · 2026' })
+    expect(data[0]).toMatchObject({ ikon: 'piala', peringkat: 1, judul: '1st Place, HOLOGY 9.0', acara: 'IoT Innovation Proposal, Universitas Brawijaya, 2026' })
     expect(data[0].rincian).toEqual(['Bioacoustic forest monitoring with TinyML + LoRa.', '1st of 10 finalists.'])
-    expect(data[1]).toMatchObject({ ikon: 'piala', peringkat: 2, judul: '2nd Place · Dinacom 11.0', acara: 'Universitas Dian Nuswantoro · 2026' })
-    expect(data[1].rincian).toEqual(['Adaptive learning app for children with dyslexia.', '12-hour hackathon · 2nd of 10 finalists.'])
-    expect(data[2]).toMatchObject({ ikon: 'perisai', judul: 'Certificate of Appreciation', acara: 'ITS Bug Bounty Program · 2026' })
+    expect(data[1]).toMatchObject({ ikon: 'piala', peringkat: 2, judul: '2nd Place, Dinacom 11.0', acara: 'Universitas Dian Nuswantoro, 2026' })
+    expect(data[1].rincian).toEqual(['Adaptive learning app for children with dyslexia.', '12-hour hackathon, 2nd of 10 finalists.'])
+    expect(data[2]).toMatchObject({ ikon: 'perisai', judul: 'Certificate of Appreciation', acara: 'ITS Bug Bounty Program, 2026' })
     expect(data[2].rincian.join(' ')).toBe('Responsibly reported a file upload vulnerability in an official university web app.')
   })
 })

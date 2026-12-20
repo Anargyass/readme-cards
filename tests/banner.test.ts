@@ -15,8 +15,8 @@ describe('buildBanner', () => {
   it('memuat nama, tagline, dan minat persis sesuai tugas', () => {
     const svg = buildBanner('dark')
     expect(svg).toContain('>Anargya<')
-    expect(svg).toContain('Information Technology · ITS')
-    expect(svg).toContain('Web Development · Cybersecurity · IoT')
+    expect(svg).toContain('Information Technology at ITS')
+    expect(svg).toContain('Web Development, Cybersecurity, IoT')
   })
 
   it('lebar dalam rentang 800-900', () => {
